@@ -1,0 +1,18 @@
+<div class="row">
+  <div class="col-xs-12">
+    <p>Add New Server or Blueprint</p>
+    <label>server name :</label>
+    <input type="text" class="form-control" #serverNameInput />
+    <label>server content :</label>
+    <input type="text" class="form-control" #serverContentInput />
+    <br />
+    <hr />
+    <button class="btn btn-primary" (click)="onAddServer(serverNameInput)">
+      Add Server
+    </button>
+    &nbsp;
+    <button class="btn btn-success" (click)="onAddBlueprint(serverNameInput)">
+      Add Blueprint
+    </button>
+  </div>
+</div>

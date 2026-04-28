@@ -1,0 +1,43 @@
+<br />
+<button
+  class="btn btn-primary"
+  [disabled]="!allowedServer"
+  (click)="onServerCreated()"
+>
+  Add Server
+</button>
+<br />
+<!-- <div *ngFor="let server of servers">
+  {{ server }}
+</div> -->
+@for(person of persons ; track person.id){
+  <p>{{person.name}}</p>
+}
+@if(isServerCreated){
+<p>Server Created Successfully</p>
+} @else{
+<p>No server was created!</p>
+}
+<!-- 
+<p *ngIf="isServerCreated; else noServer">Server Created Successfully</p>
+<ng-template #noServer>
+  <p>No server was created!</p>
+</ng-template> -->
+<br />
+
+<p>
+  we have a server with Id : {{ serverId }} and it's status is
+  {{ serverStatus }}
+</p>
+<p>
+  we have a server with Id : {{ serverId }} and it's status is
+  {{ getServerStatus() }}
+</p>
+<br />
+<input [(ngModel)]="serverName" type="text" />
+<h1>{{ serverName }}</h1>
+
+<br />
+<h1 [ngStyle]="serverStyles">This is server</h1>
+<br />
+<h2 [ngClass]="serverCLasses">server classes Test</h2>

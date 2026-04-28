@@ -1,0 +1,38 @@
+<div class="container">
+  <br />
+  <br />
+  <div class="row">
+    <div class="col-md-6 offset-md-3">
+      Search :
+      <input type="text" class="form-control" [(ngModel)]="filteredStatus" />
+      <button class="btn btn-primary" (click)="onAddServer()">
+        Add new server
+      </button>
+    </div>
+  </div>
+  <br />
+  <br />
+  <div class="row">
+    <div class="col-xs-12 col-sm-12 col-md-12">
+      <ul class="list-group">
+        <li
+          class="list-group-item"
+          *ngFor="let server of servers | filter : filteredStatus : 'status'"
+          [ngClass]="getStatusClasses(server)"
+        >
+          <span class="badge bg-primary float-end">
+            {{ server.status }}
+          </span>
+          <strong>{{ server.name | shorten : 8 }}</strong> |
+          {{ server.budget | currency }} |
+          {{ server.instanceType | uppercase }} |
+          {{ server.started | date : "fullDate" | uppercase }} |
+          {{ server.serverLoadingTime | number : "1.2-3" }} s
+          <!-- shorten : 8 / currency / uppercase / date:"fullDate" / number : 1.2-3  -->
+        </li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+app status {{ appStatus | async}}

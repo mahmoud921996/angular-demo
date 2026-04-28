@@ -1,0 +1,10 @@
+<div class="row">
+  <div class="col-md-8 col-md-offset-2">
+    <h5>{{account.name}}</h5>
+  </div>
+  <hr>
+  <p>This account is {{account.status}}</p>
+  <button class="btn btn-outline-primary me-3" (click)="onSetTo('Active')">Set To Active</button>
+  <button class="btn btn-outline-primary me-3" (click)="onSetTo('inactive')">Set To InActive</button>
+  <button class="btn btn-outline-primary me-3" (click)="onSetTo('unknown')">Set To Unknown</button>
+</div>
